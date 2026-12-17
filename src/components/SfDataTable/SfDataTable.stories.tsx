@@ -72,3 +72,31 @@ export const WithOptionsColumn: Story = {
     },
   },
 };
+
+export const LoadingSkeleton: Story = {
+  args: {
+    columns,
+    dataSource: [],
+    loading: true,
+    skeletonRows: 4,
+  },
+};
+
+export const RefetchingWithData: Story = {
+  args: {
+    columns,
+    dataSource,
+    loading: true,
+    pagination: { pageSize: 3 },
+  },
+};
+
+export const EmptyState: Story = {
+  args: {
+    columns,
+    dataSource: [],
+    loading: false,
+    emptyTitle: 'Sin movimientos registrados',
+    emptyDescription: 'Ajusta los filtros de búsqueda o crea un nuevo registro para comenzar.',
+  },
+};

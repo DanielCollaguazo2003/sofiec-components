@@ -45,3 +45,19 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   render: () => <Demo />,
 };
+
+export const LoadingSkeleton: Story = {
+  render: () => (
+    <SfFormModal
+      open
+      loading
+      title="Editar registro"
+      onCancel={() => undefined}
+      onOk={() => undefined}
+    >
+      <div className="grid gap-4">
+        <Input placeholder="Nombre de la entidad" />
+      </div>
+    </SfFormModal>
+  ),
+};
