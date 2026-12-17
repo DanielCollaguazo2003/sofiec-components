@@ -38,7 +38,8 @@ export default defineConfig({
         'lucide-react', 
         'i18next', 
         'react-i18next',
-        'zustand'
+        'zustand',
+        /^motion(\/.*)?$/
       ],
       output: {
         globals: {

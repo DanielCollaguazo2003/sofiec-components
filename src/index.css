@@ -12,9 +12,26 @@
   
   --color-sf-primary: #1890FF;
   --color-sf-bg-light: #F2F2F7;
+  --color-sf-surface: #FFFFFF;
+  --color-sf-surface-subtle: #F9F9FB;
   --color-sf-text-main: #1D1D1F;
   --color-sf-text-secondary: #86868B;
   --color-sf-border: #D1D1D6;
+  --color-sf-border-subtle: #E5E5EA;
+
+  /* Status semantic tokens */
+  --color-sf-info-soft: #EBF5FF;
+  --color-sf-info-text: #0A66C2;
+  --color-sf-success-soft: #EAF9EE;
+  --color-sf-success-text: #1B7A37;
+  --color-sf-warning-soft: #FFF4E5;
+  --color-sf-warning-text: #B25E09;
+  --color-sf-danger-soft: #FEECEB;
+  --color-sf-danger-text: #C62828;
+  --color-sf-accent-soft: #F3EEFF;
+  --color-sf-accent-text: #6336C7;
+  --color-sf-neutral-soft: #F2F2F7;
+  --color-sf-neutral-text: #515154;
 
   /* Pills/Categories */
   --color-sf-food-bg: #e8f5e9;
@@ -24,8 +41,16 @@
   --color-sf-education-bg: #f1f5f9;
   --color-sf-education-text: #334155;
 
+  /* Radii */
+  --radius-sf-sm: 0.5rem;
+  --radius-sf-md: 0.75rem;
+  --radius-sf-lg: 1rem;
+  --radius-sf-xl: 1.5rem;
+
   /* Shadows */
+  --shadow-sf-subtle: 0 1px 2px rgba(0, 0, 0, 0.03), 0 4px 12px rgba(0, 0, 0, 0.03);
   --shadow-sf-card: 0 8px 30px rgba(0, 0, 0, 0.04);
+  --shadow-sf-modal: 0 24px 48px rgba(0, 0, 0, 0.10);
 }
 
 @layer base {
@@ -76,29 +101,41 @@
 
   .sf-data-table .ant-table-container {
     overflow: hidden;
-    border-radius: 1.5rem;
-    background: color-mix(in srgb, white 92%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-sf-border-subtle) 70%, transparent);
+    border-radius: var(--radius-sf-xl);
+    background: color-mix(in srgb, white 94%, transparent);
     box-shadow: var(--shadow-sf-card);
     backdrop-filter: blur(14px);
   }
 
   .sf-data-table .ant-table-thead > tr > th {
-    border-bottom: 1px solid color-mix(in srgb, var(--color-sf-border) 42%, transparent);
-    background: transparent;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-sf-border-subtle) 85%, transparent);
+    background: color-mix(in srgb, var(--color-sf-surface-subtle) 85%, transparent);
     color: var(--color-sf-text-secondary);
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.16em;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
+    padding-block: 0.875rem;
   }
 
   .sf-data-table .ant-table-tbody > tr > td {
-    border-bottom: 1px solid color-mix(in srgb, var(--color-sf-border) 26%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-sf-border-subtle) 55%, transparent);
     color: var(--color-sf-text-main);
+    transition: background-color 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .sf-data-table .ant-table-tbody > tr:last-child > td {
+    border-bottom: 0;
   }
 
   .sf-data-table .ant-table-tbody > tr:hover > td {
-    background: color-mix(in srgb, var(--color-sf-bg-light) 72%, transparent);
+    background: color-mix(in srgb, var(--color-sf-bg-light) 65%, transparent);
+  }
+
+  .sf-data-table .ant-table-placeholder > td {
+    border-bottom: 0;
+    background: transparent !important;
   }
 
   .sf-data-table .ant-pagination {
@@ -164,20 +201,24 @@
 
   .sf-form-modal .ant-modal-content {
     overflow: hidden;
-    border-radius: 1.5rem;
-    background: color-mix(in srgb, white 95%, transparent);
-    box-shadow: var(--shadow-sf-card);
-    backdrop-filter: blur(16px);
+    border: 1px solid color-mix(in srgb, var(--color-sf-border-subtle) 75%, transparent);
+    border-radius: var(--radius-sf-xl);
+    background: color-mix(in srgb, white 96%, transparent);
+    box-shadow: var(--shadow-sf-modal);
+    backdrop-filter: blur(20px);
   }
 
   .sf-form-modal .ant-modal-header {
     margin-bottom: 0;
-    border-bottom: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-sf-border-subtle) 65%, transparent);
+    padding: 1.25rem 1.5rem 1rem;
     background: transparent;
   }
 
   .sf-form-modal .ant-modal-title {
     color: var(--color-sf-text-main);
+    font-weight: 600;
+    letter-spacing: -0.015em;
   }
 
   .sf-form-modal .ant-modal-body {
@@ -186,12 +227,68 @@
 
   .sf-form-modal .ant-modal-footer {
     margin-top: 0;
-    border-top: 0;
+    border-top: 1px solid color-mix(in srgb, var(--color-sf-border-subtle) 65%, transparent);
+    padding: 1rem 1.5rem 1.25rem;
     background: transparent;
   }
 
   .sf-form-modal-body {
     padding: 1.5rem;
+  }
+
+  .sf-search-input.ant-input-affix-wrapper {
+    height: 2.375rem;
+    border-radius: var(--radius-sf-md);
+    background: color-mix(in srgb, var(--color-sf-bg-light) 78%, white);
+    border: 1px solid color-mix(in srgb, var(--color-sf-border-subtle) 85%, transparent);
+    padding-inline: 0.75rem;
+  }
+
+  .sf-search-input.ant-input-affix-wrapper:hover {
+    background: color-mix(in srgb, var(--color-sf-bg-light) 95%, white);
+    border-color: var(--color-sf-border);
+  }
+
+  .sf-search-input.ant-input-affix-wrapper-focused {
+    background: var(--color-sf-surface);
+    border-color: var(--color-sf-primary);
+    transform: none;
+    box-shadow: 0 0 0 3px rgb(24 144 255 / 14%) !important;
+  }
+
+  .sf-tooltip .ant-tooltip-inner {
+    border-radius: 0.625rem;
+    background: color-mix(in srgb, var(--color-sf-text-main) 92%, transparent);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+    padding: 0.4rem 0.7rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+  }
+
+  .sf-tooltip .ant-tooltip-arrow::before {
+    background: color-mix(in srgb, var(--color-sf-text-main) 92%, transparent);
+  }
+
+  .sf-skeleton-shimmer {
+    position: relative;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--color-sf-bg-light) 92%, white);
+  }
+
+  .sf-skeleton-shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in srgb, white 70%, transparent) 50%,
+      transparent 100%
+    );
+    animation: sf-shimmer 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   }
 
   .sf-rise-bar {
@@ -265,5 +362,29 @@
   100% {
     transform: scale(0.9);
     opacity: 0.75;
+  }
+}
+
+@keyframes sf-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sf-rise-bar,
+  .sf-float-soft,
+  .sf-expand-orb,
+  .sf-skeleton-shimmer::after {
+    animation: none;
+  }
+
+  .ant-input,
+  .ant-input-affix-wrapper,
+  .ant-input-number,
+  .ant-picker,
+  .ant-select-selector,
+  .ant-btn {
+    transition-duration: 0.01ms;
   }
 }
