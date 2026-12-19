@@ -1,40 +1,55 @@
-import type { Meta } from '@storybook/react';
+import type { ReactNode } from 'react';
+import type { Meta } from '@storybook/react-vite';
 import { useForm, FormProvider } from 'react-hook-form';
-import { Button } from 'antd'; // Optional, just for submit rendering
+import type { DefaultValues, UseFormReturn } from 'react-hook-form';
+import { Button } from 'antd';
 import { SFConfigProvider } from '../../theme/ConfigProvider';
 
-import { 
-  FormInput, 
-  FormSelect, 
-  FormTextarea, 
-  FormRadioGroup, 
-  FormCheckbox, 
-  FormDateRangePicker 
+import {
+  FormInput,
+  FormInputCurrency,
+  FormSelect,
+  FormTextarea,
+  FormRadioGroup,
+  FormCheckbox,
+  FormDateRangePicker,
 } from './index';
 
-// Wrapper para inyectar métodos de formulario a los cuentos
-const FormStoryWrapper = ({ children, defaultValues }: any) => {
-  const methods = useForm({
+type TStoryFormValues = {
+  email?: string;
+  amount?: number;
+  documentTypeCode?: string;
+  description?: string;
+  accountType?: string;
+  startDate?: string;
+  endDate?: string;
+  dates?: string;
+  acceptTerms?: boolean;
+  forceErrorInput?: string;
+};
+
+interface IFormStoryWrapperProps {
+  children: (methods: UseFormReturn<TStoryFormValues>) => ReactNode;
+  defaultValues?: DefaultValues<TStoryFormValues>;
+}
+
+const FormStoryWrapper = ({ children, defaultValues }: IFormStoryWrapperProps) => {
+  const methods = useForm<TStoryFormValues>({
     defaultValues,
-    mode: 'onTouched', // Validar instantáneamente cuando tocan y salen
+    mode: 'onTouched',
   });
 
-  const onSubmit = (data: any) => {
+  const onSubmit = (data: TStoryFormValues) => {
     alert(JSON.stringify(data, null, 2));
   };
 
   return (
     <SFConfigProvider>
       <FormProvider {...methods}>
-        <div style={{ maxWidth: '400px', margin: '0 auto', padding: '24px' }}>
+        <div className="mx-auto max-w-md p-6">
           <form onSubmit={methods.handleSubmit(onSubmit)} className="flex flex-col gap-2">
             {children(methods)}
-            <Button
-              type="primary"
-              htmlType="submit"
-              className="mt-4"
-              style={{ width: '100%' }}
-            >
+            <Button type="primary" htmlType="submit" className="mt-4 w-full">
               Submit Form
             </Button>
           </form>
@@ -53,10 +68,8 @@ const meta = {
 export default meta;
 
 export const AllFieldsIntegration = () => (
-  // Configuramos reglas de validación manuales solo para propósitos visuales de Storybook
   <FormStoryWrapper defaultValues={{}}>
-    {(methods: any) => {
-      // Registrar reglas estándar forzando estado de error visual en RHF
+    {(methods) => {
       methods.register('email', { required: 'El correo electrónico es obligatorio' });
       methods.register('documentTypeCode', { required: 'Seleccione un tipo' });
       methods.register('description', { required: 'Brinde un pequeño detalle' });
@@ -70,6 +83,14 @@ export const AllFieldsIntegration = () => (
             control={methods.control}
             placeholder="usuario@correo.com"
             type="email"
+          />
+
+          <FormInputCurrency
+            name="amount"
+            label="Monto de la operación"
+            control={methods.control}
+            currency="USD"
+            placeholder="0.00"
           />
 
           <FormSelect
@@ -121,8 +142,7 @@ export const AllFieldsIntegration = () => (
 
 export const TriggerErrorState = () => (
   <FormStoryWrapper defaultValues={{}}>
-    {(methods: any) => {
-      // Imponer error artifical forzado para visualizar CSS
+    {(methods) => {
       methods.setError('forceErrorInput', {
         type: 'manual',
         message: 'Esta cuenta presenta una validación en rojo obligatoria',

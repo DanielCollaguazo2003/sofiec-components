@@ -15,3 +15,6 @@ export type { FormRadioGroupProps, FormRadioOption } from './FormRadioGroup';
 
 export { FormDateRangePicker } from './FormDateRangePicker';
 export type { FormDateRangePickerProps } from './FormDateRangePicker';
+
+export { FormInputCurrency } from './FormInputCurrency';
+export type { FormInputCurrencyProps } from './FormInputCurrency';

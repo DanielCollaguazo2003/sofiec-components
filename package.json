@@ -1,6 +1,6 @@
 {
   "name": "sofiec-components",
-  "version": "0.0.22",
+  "version": "0.0.23",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/DanielCollaguazo2003/sofiec-components.git"
@@ -21,6 +21,7 @@
     "big.js": "^7.0.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.8.0",
+    "motion": "^15.0.3",
     "tailwind-merge": "^3.5.0"
   },
   "devDependencies": {

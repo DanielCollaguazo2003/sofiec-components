@@ -65,7 +65,14 @@ export const sfThemeTokens: ThemeConfig = {
     },
     Modal: {
       borderRadiusLG: 24,
-      boxShadow: '0 20px 40px rgba(0,0,0,0.08)',
-    }
-  }
+      boxShadow: '0 24px 48px rgba(0, 0, 0, 0.10)',
+    },
+    Tooltip: {
+      colorBgSpotlight: 'rgba(29, 29, 31, 0.92)',
+      colorTextLightSolid: '#FFFFFF',
+      borderRadius: 10,
+      fontSize: 12,
+      paddingXS: 10,
+    },
+  },
 };
